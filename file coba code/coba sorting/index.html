@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <section class="sort-container">
+      <div class="sorting">
+        <div class="sort-level">
+          <label for="sort-level"> Level </label>
+          <select id="sort-level" onchange="sortCourses()">
+            <option value="all">Semua Kategori</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="sort-price">
+          <label for="sort-price">Harga</label>
+          <select id="sort-price" onchange="sortCourses()">
+            <option value="all">Semua Kategori</option>
+            <option value="highest">Harga Tertinggi</option>
+            <option value="lowest">Harga Terendah</option>
+          </select>
+        </div>
+      </div>
+      <div class="sort-class">
+        <label for="sort-category">Kategori</label>
+        <select id="sort-category" onchange="sortCourses()">
+          <option value="all">Semua Kategori</option>
+          <option value="popular">Kelas Populer</option>
+          <option value="newest">Kelas Terbaru</option>
+          <option value="oldest">Kelas Terlama</option>
+        </select>
+      </div>
+    </section>
+    <script>
+      const courses = [
+        {
+          title: "Kursus A",
+          level: "beginner",
+          price: 50000,
+          category: "popular",
+        },
+        {
+          title: "Kursus B",
+          level: "advanced",
+          price: 200000,
+          category: "newest",
+        },
+        {
+          title: "Kursus C",
+          level: "intermediate",
+          price: 150000,
+          category: "oldest",
+        },
+        {
+          title: "Kursus D",
+          level: "beginner",
+          price: 75000,
+          category: "popular",
+        },
+      ];
+
+      // Fungsi untuk mengurutkan dan menampilkan kursus
+      function sortCourses() {
+        const level = document.getElementById("sort-level").value;
+        const price = document.getElementById("sort-price").value;
+        const category = document.getElementById("sort-category").value;
+
+        let filteredCourses = [...courses];
+
+        // Filter berdasarkan level
+        if (level !== "all") {
+          filteredCourses = filteredCourses.filter(
+            (course) => course.level === level
+          );
+        }
+
+        // Filter berdasarkan kategori
+        if (category !== "all") {
+          filteredCourses = filteredCourses.filter(
+            (course) => course.category === category
+          );
+        }
+
+        // Urutkan berdasarkan harga
+        if (price === "highest") {
+          filteredCourses.sort((a, b) => b.price - a.price);
+        } else if (price === "lowest") {
+          filteredCourses.sort((a, b) => a.price - b.price);
+        }
+
+        displayCourses(filteredCourses);
+      }
+
+      // Fungsi untuk menampilkan kursus
+      function displayCourses(courses) {
+        const courseContainer = document.getElementById("course-list");
+        courseContainer.innerHTML = "";
+
+        courses.forEach((course) => {
+          const courseElement = document.createElement("div");
+          courseElement.className = "course";
+          courseElement.innerHTML = `
+            <h3>${course.title}</h3>
+            <p>Level: ${course.level}</p>
+            <p>Harga: Rp${course.price}</p>
+            <p>Kategori: ${course.category}</p>
+          `;
+          courseContainer.appendChild(courseElement);
+        });
+      }
+
+      // Tampilkan semua kursus saat halaman dimuat
+      document.addEventListener("DOMContentLoaded", () =>
+        displayCourses(courses)
+      );
+    </script>
+    <div id="course-list" class="course-container"></div>
+  </body>
+</html>
